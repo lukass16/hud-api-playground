@@ -1,0 +1,4283 @@
+{
+  "baseUrl": "https://api.beta.hud.ai",
+  "generatedAt": "2026-07-23T05:27:08.426Z",
+  "endpoints": [
+    {
+      "id": "list_builds_v2_builds_get",
+      "method": "GET",
+      "path": "/v2/builds",
+      "summary": "List Builds",
+      "description": "",
+      "tags": [
+        "builds"
+      ],
+      "params": [
+        {
+          "name": "registry_id",
+          "in": "query",
+          "required": true,
+          "description": "Filter builds to this registry",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Filter builds to this registry"
+          }
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "description": "",
+          "schema": {
+            "type": "integer",
+            "default": 50
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "cancel_build_v2_builds__build_id__cancel_post",
+      "method": "POST",
+      "path": "/v2/builds/{build_id}/cancel",
+      "summary": "Cancel Build",
+      "description": "",
+      "tags": [
+        "builds"
+      ],
+      "params": [
+        {
+          "name": "build_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "discover_scenarios_v2_builds__build_id__discover_scenarios_post",
+      "method": "POST",
+      "path": "/v2/builds/{build_id}/discover-scenarios",
+      "summary": "Discover Scenarios",
+      "description": "[Dev-only] Discover scenarios by running the Docker image locally.\n\nRequires Docker on the host machine. Production discovery happens\nautomatically via CodeBuild (POST /builds/{id}/lock).\n\nTODO(deprecate): Remove this endpoint once the lock callback path\n(POST /builds/{id}/lock → BuildService.finalize → derive_scenarios)\nis proven reliable. Production scenario discovery should only happen\nvia the CodeBuild callback. This endpoint exists as a dev convenience\nand for the legacy test_env_build_discover.py flow (now deleted).\nVerify via GET /registry/{registry_id}/scenarios instead.",
+      "tags": [
+        "builds"
+      ],
+      "params": [
+        {
+          "name": "build_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "set_latest_build_v2_builds__build_id__set_latest_post",
+      "method": "POST",
+      "path": "/v2/builds/{build_id}/set-latest",
+      "summary": "Set Latest Build",
+      "description": "",
+      "tags": [
+        "builds"
+      ],
+      "params": [
+        {
+          "name": "build_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "list_build_source_v2_builds__build_id__source_get",
+      "method": "GET",
+      "path": "/v2/builds/{build_id}/source",
+      "summary": "List Build Source",
+      "description": "",
+      "tags": [
+        "builds"
+      ],
+      "params": [
+        {
+          "name": "build_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "path",
+          "in": "query",
+          "required": false,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "default": ""
+          }
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "required": false,
+          "description": "",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "description": "",
+          "schema": {
+            "type": "integer",
+            "default": 100
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "download_build_source_v2_builds__build_id__source_download_get",
+      "method": "GET",
+      "path": "/v2/builds/{build_id}/source/download",
+      "summary": "Download Build Source",
+      "description": "",
+      "tags": [
+        "builds"
+      ],
+      "params": [
+        {
+          "name": "build_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "path",
+          "in": "query",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "preview_build_source_v2_builds__build_id__source_preview_get",
+      "method": "GET",
+      "path": "/v2/builds/{build_id}/source/preview",
+      "summary": "Preview Build Source",
+      "description": "",
+      "tags": [
+        "builds"
+      ],
+      "params": [
+        {
+          "name": "build_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "path",
+          "in": "query",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "build_status_v2_builds__build_id__status_get",
+      "method": "GET",
+      "path": "/v2/builds/{build_id}/status",
+      "summary": "Build Status",
+      "description": "",
+      "tags": [
+        "builds"
+      ],
+      "params": [
+        {
+          "name": "build_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "download_build_workspace_v2_builds__build_id__workspace_download_get",
+      "method": "GET",
+      "path": "/v2/builds/{build_id}/workspace/download",
+      "summary": "Download Build Workspace",
+      "description": "",
+      "tags": [
+        "builds"
+      ],
+      "params": [
+        {
+          "name": "build_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "preview_build_workspace_v2_builds__build_id__workspace_preview_get",
+      "method": "GET",
+      "path": "/v2/builds/{build_id}/workspace/preview",
+      "summary": "Preview Build Workspace",
+      "description": "",
+      "tags": [
+        "builds"
+      ],
+      "params": [
+        {
+          "name": "build_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "path",
+          "in": "query",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "trigger_build_v2_builds_trigger_post",
+      "method": "POST",
+      "path": "/v2/builds/trigger",
+      "summary": "Trigger Build",
+      "description": "",
+      "tags": [
+        "builds"
+      ],
+      "params": [],
+      "hasBody": true,
+      "bodySchema": {
+        "type": "object",
+        "description": "Trigger a build for a registry.",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "registry_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "build_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "environment_variables": {
+            "type": "object",
+            "default": {}
+          },
+          "build_secrets": {
+            "type": "object",
+            "default": {}
+          },
+          "runtime_provider": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "ec2",
+                  "modal"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "runtime_config": {
+            "anyOf": [
+              {
+                "type": "object",
+                "description": "SDK ``RuntimeConfig`` accepted by hosted v6 submissions.\n\nProvider-specific support is validated by the SDK runtime implementation.",
+                "properties": {
+                  "image": {
+                    "anyOf": [
+                      null,
+                      null
+                    ]
+                  },
+                  "resources": {
+                    "anyOf": [
+                      null,
+                      null
+                    ]
+                  },
+                  "limits": {
+                    "anyOf": [
+                      null,
+                      null
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "entry_folder": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "build_args": {
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "no_cache": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "source"
+        ]
+      },
+      "exampleBody": {
+        "source": "",
+        "registry_id": "",
+        "build_id": "",
+        "name": "",
+        "environment_variables": {},
+        "build_secrets": {},
+        "runtime_provider": "ec2",
+        "runtime_config": {
+          "image": {},
+          "resources": {},
+          "limits": {}
+        },
+        "entry_folder": "",
+        "build_args": {},
+        "no_cache": false
+      }
+    },
+    {
+      "id": "trigger_build_v2_builds_trigger_direct_post",
+      "method": "POST",
+      "path": "/v2/builds/trigger-direct",
+      "summary": "Trigger Build",
+      "description": "",
+      "tags": [
+        "builds"
+      ],
+      "params": [],
+      "hasBody": true,
+      "bodySchema": {
+        "type": "object",
+        "description": "Trigger a build for a registry.",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "registry_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "build_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "environment_variables": {
+            "type": "object",
+            "default": {}
+          },
+          "build_secrets": {
+            "type": "object",
+            "default": {}
+          },
+          "runtime_provider": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "ec2",
+                  "modal"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "runtime_config": {
+            "anyOf": [
+              {
+                "type": "object",
+                "description": "SDK ``RuntimeConfig`` accepted by hosted v6 submissions.\n\nProvider-specific support is validated by the SDK runtime implementation.",
+                "properties": {
+                  "image": {
+                    "anyOf": [
+                      null,
+                      null
+                    ]
+                  },
+                  "resources": {
+                    "anyOf": [
+                      null,
+                      null
+                    ]
+                  },
+                  "limits": {
+                    "anyOf": [
+                      null,
+                      null
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "entry_folder": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "build_args": {
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "no_cache": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "source"
+        ]
+      },
+      "exampleBody": {
+        "source": "",
+        "registry_id": "",
+        "build_id": "",
+        "name": "",
+        "environment_variables": {},
+        "build_secrets": {},
+        "runtime_provider": "ec2",
+        "runtime_config": {
+          "image": {},
+          "resources": {},
+          "limits": {}
+        },
+        "entry_folder": "",
+        "build_args": {},
+        "no_cache": false
+      }
+    },
+    {
+      "id": "upload_url_v2_builds_upload_url_post",
+      "method": "POST",
+      "path": "/v2/builds/upload-url",
+      "summary": "Upload Url",
+      "description": "",
+      "tags": [
+        "builds"
+      ],
+      "params": [],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "post_completion_v2_completions_post",
+      "method": "POST",
+      "path": "/v2/completions",
+      "summary": "Post Completion",
+      "description": "One-shot chat completion proxied to the inference gateway.",
+      "tags": [
+        "completions"
+      ],
+      "params": [],
+      "hasBody": true,
+      "bodySchema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string"
+          },
+          "messages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "role": {
+                  "type": "string"
+                },
+                "content": {
+                  "anyOf": [
+                    null,
+                    null
+                  ]
+                }
+              },
+              "required": [
+                "role",
+                "content"
+              ]
+            }
+          },
+          "max_tokens": {
+            "type": "integer",
+            "default": 4000
+          }
+        },
+        "required": [
+          "model",
+          "messages"
+        ]
+      },
+      "exampleBody": {
+        "model": "",
+        "messages": [
+          {
+            "role": "",
+            "content": {}
+          }
+        ],
+        "max_tokens": 4000
+      }
+    },
+    {
+      "id": "list_env_vars_v2_env_vars_get",
+      "method": "GET",
+      "path": "/v2/env-vars",
+      "summary": "List Env Vars",
+      "description": "",
+      "tags": [
+        "env-vars"
+      ],
+      "params": [
+        {
+          "name": "registry_id",
+          "in": "query",
+          "required": true,
+          "description": "Registry to list env vars for.",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Registry to list env vars for."
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "create_env_var_v2_env_vars_post",
+      "method": "POST",
+      "path": "/v2/env-vars",
+      "summary": "Create Env Var",
+      "description": "",
+      "tags": [
+        "env-vars"
+      ],
+      "params": [],
+      "hasBody": true,
+      "bodySchema": {
+        "type": "object",
+        "properties": {
+          "registry_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "registry_id",
+          "name",
+          "value"
+        ]
+      },
+      "exampleBody": {
+        "registry_id": "",
+        "name": "",
+        "value": ""
+      }
+    },
+    {
+      "id": "delete_env_var_v2_env_vars__var_id__delete",
+      "method": "DELETE",
+      "path": "/v2/env-vars/{var_id}",
+      "summary": "Delete Env Var",
+      "description": "",
+      "tags": [
+        "env-vars"
+      ],
+      "params": [
+        {
+          "name": "var_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "update_env_var_v2_env_vars__var_id__patch",
+      "method": "PATCH",
+      "path": "/v2/env-vars/{var_id}",
+      "summary": "Update Env Var",
+      "description": "",
+      "tags": [
+        "env-vars"
+      ],
+      "params": [
+        {
+          "name": "var_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "hasBody": true,
+      "bodySchema": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "exampleBody": {
+        "value": ""
+      }
+    },
+    {
+      "id": "batch_replace_env_vars_v2_env_vars_batch_put",
+      "method": "PUT",
+      "path": "/v2/env-vars/batch",
+      "summary": "Batch Replace Env Vars",
+      "description": "",
+      "tags": [
+        "env-vars"
+      ],
+      "params": [],
+      "hasBody": true,
+      "bodySchema": {
+        "type": "object",
+        "properties": {
+          "registry_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "variables": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "value"
+              ]
+            }
+          }
+        },
+        "required": [
+          "registry_id",
+          "variables"
+        ]
+      },
+      "exampleBody": {
+        "registry_id": "",
+        "variables": [
+          {
+            "name": "",
+            "value": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "check_env_var_completeness_v2_env_vars_check_post",
+      "method": "POST",
+      "path": "/v2/env-vars/check",
+      "summary": "Check Env Var Completeness",
+      "description": "",
+      "tags": [
+        "env-vars"
+      ],
+      "params": [],
+      "hasBody": true,
+      "bodySchema": {
+        "type": "object",
+        "properties": {
+          "registry_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        },
+        "required": [
+          "registry_ids"
+        ]
+      },
+      "exampleBody": {
+        "registry_ids": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "get_inference_usage_v2_inference_usage_get",
+      "method": "GET",
+      "path": "/v2/inference/usage",
+      "summary": "Get Inference Usage",
+      "description": "",
+      "tags": [
+        "inference"
+      ],
+      "params": [
+        {
+          "name": "days",
+          "in": "query",
+          "required": false,
+          "description": "",
+          "schema": {
+            "type": "integer",
+            "default": 7
+          }
+        },
+        {
+          "name": "user_id",
+          "in": "query",
+          "required": false,
+          "description": "",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "api_key_id",
+          "in": "query",
+          "required": false,
+          "description": "",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "model_id",
+          "in": "query",
+          "required": false,
+          "description": "",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "request_type",
+          "in": "query",
+          "required": false,
+          "description": "",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "description": "",
+          "schema": {
+            "type": "integer",
+            "default": 50
+          }
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "description": "",
+          "schema": {
+            "type": "integer",
+            "default": 0
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "list_instances_v2_instance_get",
+      "method": "GET",
+      "path": "/v2/instance",
+      "summary": "List Instances",
+      "description": "",
+      "tags": [
+        "instances"
+      ],
+      "params": [
+        {
+          "name": "registry_id",
+          "in": "query",
+          "required": true,
+          "description": "Filter instances to this registry",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Filter instances to this registry"
+          }
+        },
+        {
+          "name": "include_terminated",
+          "in": "query",
+          "required": false,
+          "description": "Include recently terminated instances",
+          "schema": {
+            "type": "boolean",
+            "default": false,
+            "description": "Include recently terminated instances"
+          }
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "description": "",
+          "schema": {
+            "type": "integer",
+            "default": 50
+          }
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "description": "",
+          "schema": {
+            "type": "integer",
+            "default": 0
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "stop_instances_v2_instance_stop_post",
+      "method": "POST",
+      "path": "/v2/instance/stop",
+      "summary": "Stop Instances",
+      "description": "",
+      "tags": [
+        "instances"
+      ],
+      "params": [],
+      "hasBody": true,
+      "bodySchema": {
+        "type": "object",
+        "properties": {
+          "registry_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "instance_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        },
+        "required": [
+          "registry_id",
+          "instance_ids"
+        ]
+      },
+      "exampleBody": {
+        "registry_id": "",
+        "instance_ids": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "list_jobs_v2_jobs_get",
+      "method": "GET",
+      "path": "/v2/jobs",
+      "summary": "List Jobs",
+      "description": "",
+      "tags": [
+        "jobs"
+      ],
+      "params": [
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "description": "",
+          "schema": {
+            "type": "integer",
+            "default": 50
+          }
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "description": "",
+          "schema": {
+            "type": "integer",
+            "default": 0
+          }
+        },
+        {
+          "name": "taskset_id",
+          "in": "query",
+          "required": false,
+          "description": "",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "get_job_v2_jobs__job_id__get",
+      "method": "GET",
+      "path": "/v2/jobs/{job_id}",
+      "summary": "Get Job",
+      "description": "",
+      "tags": [
+        "jobs"
+      ],
+      "params": [
+        {
+          "name": "job_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "update_job_v2_jobs__job_id__patch",
+      "method": "PATCH",
+      "path": "/v2/jobs/{job_id}",
+      "summary": "Update Job",
+      "description": "",
+      "tags": [
+        "jobs"
+      ],
+      "params": [
+        {
+          "name": "job_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "hasBody": true,
+      "bodySchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "exampleBody": {
+        "name": "",
+        "description": ""
+      }
+    },
+    {
+      "id": "get_job_chart_data_v2_jobs__job_id__chart_data_get",
+      "method": "GET",
+      "path": "/v2/jobs/{job_id}/chart-data",
+      "summary": "Get Job Chart Data",
+      "description": "",
+      "tags": [
+        "jobs"
+      ],
+      "params": [
+        {
+          "name": "job_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "description": "",
+          "schema": {
+            "type": "integer",
+            "default": 5000
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "get_job_entity_links_v2_jobs__job_id__entity_links_get",
+      "method": "GET",
+      "path": "/v2/jobs/{job_id}/entity-links",
+      "summary": "Get Job Entity Links",
+      "description": "",
+      "tags": [
+        "jobs"
+      ],
+      "params": [
+        {
+          "name": "job_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "invalidate_job_v2_jobs__job_id__invalidate_post",
+      "method": "POST",
+      "path": "/v2/jobs/{job_id}/invalidate",
+      "summary": "Invalidate Job",
+      "description": "Mark every trace in this job as invalid (excluded from leaderboards).",
+      "tags": [
+        "jobs"
+      ],
+      "params": [
+        {
+          "name": "job_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "publish_job_v2_jobs__job_id__publish_post",
+      "method": "POST",
+      "path": "/v2/jobs/{job_id}/publish",
+      "summary": "Publish Job",
+      "description": "Set ``jobs.public=true`` so the job is visible on the public taskset page.",
+      "tags": [
+        "jobs"
+      ],
+      "params": [
+        {
+          "name": "job_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "revalidate_job_v2_jobs__job_id__revalidate_post",
+      "method": "POST",
+      "path": "/v2/jobs/{job_id}/revalidate",
+      "summary": "Revalidate Job",
+      "description": "Re-include every trace in this job in leaderboard calculations.",
+      "tags": [
+        "jobs"
+      ],
+      "params": [
+        {
+          "name": "job_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "job_summary_v2_jobs__job_id__summary_get",
+      "method": "GET",
+      "path": "/v2/jobs/{job_id}/summary",
+      "summary": "Job Summary",
+      "description": "",
+      "tags": [
+        "jobs"
+      ],
+      "params": [
+        {
+          "name": "job_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "get_job_taskset_coverage_v2_jobs__job_id__taskset_coverage_get",
+      "method": "GET",
+      "path": "/v2/jobs/{job_id}/taskset-coverage",
+      "summary": "Get Job Taskset Coverage",
+      "description": "",
+      "tags": [
+        "jobs"
+      ],
+      "params": [
+        {
+          "name": "job_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "list_job_thumbnails_v2_jobs__job_id__thumbnails_get",
+      "method": "GET",
+      "path": "/v2/jobs/{job_id}/thumbnails",
+      "summary": "List Job Thumbnails",
+      "description": "",
+      "tags": [
+        "jobs"
+      ],
+      "params": [
+        {
+          "name": "job_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "description": "",
+          "schema": {
+            "type": "integer",
+            "default": 100
+          }
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "description": "",
+          "schema": {
+            "type": "integer",
+            "default": 0
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "list_job_traces_v2_jobs__job_id__traces_get",
+      "method": "GET",
+      "path": "/v2/jobs/{job_id}/traces",
+      "summary": "List Job Traces",
+      "description": "",
+      "tags": [
+        "jobs"
+      ],
+      "params": [
+        {
+          "name": "job_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "description": "",
+          "schema": {
+            "type": "integer",
+            "default": 50
+          }
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "description": "",
+          "schema": {
+            "type": "integer",
+            "default": 0
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "get_job_usage_v2_jobs__job_id__usage_get",
+      "method": "GET",
+      "path": "/v2/jobs/{job_id}/usage",
+      "summary": "Get Job Usage",
+      "description": "",
+      "tags": [
+        "jobs"
+      ],
+      "params": [
+        {
+          "name": "job_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "list_active_jobs_v2_jobs_active_get",
+      "method": "GET",
+      "path": "/v2/jobs/active",
+      "summary": "List Active Jobs",
+      "description": "",
+      "tags": [
+        "jobs"
+      ],
+      "params": [],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "enrich_jobs_v2_jobs_enrich_post",
+      "method": "POST",
+      "path": "/v2/jobs/enrich",
+      "summary": "Enrich Jobs",
+      "description": "",
+      "tags": [
+        "jobs"
+      ],
+      "params": [],
+      "hasBody": true,
+      "bodySchema": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "exampleBody": [
+        ""
+      ]
+    },
+    {
+      "id": "list_enriched_jobs_v2_jobs_enriched_get",
+      "method": "GET",
+      "path": "/v2/jobs/enriched",
+      "summary": "List Enriched Jobs",
+      "description": "",
+      "tags": [
+        "jobs"
+      ],
+      "params": [
+        {
+          "name": "taskset_id",
+          "in": "query",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "description": "",
+          "schema": {
+            "type": "integer",
+            "default": 50
+          }
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "description": "",
+          "schema": {
+            "type": "integer",
+            "default": 0
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "list_spend_limits_v2_limits_get",
+      "method": "GET",
+      "path": "/v2/limits",
+      "summary": "List Spend Limits",
+      "description": "",
+      "tags": [
+        "limits"
+      ],
+      "params": [],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "create_spend_limit_v2_limits_post",
+      "method": "POST",
+      "path": "/v2/limits",
+      "summary": "Create Spend Limit",
+      "description": "",
+      "tags": [
+        "limits"
+      ],
+      "params": [],
+      "hasBody": true,
+      "bodySchema": {
+        "type": "object",
+        "description": "Exactly one of ``api_key_id`` (guardrail on one key) or\n``membership_id`` (admin-set ceiling over all the member's keys).",
+        "properties": {
+          "api_key_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "membership_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "week",
+              "month"
+            ]
+          },
+          "amount_usd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "alert",
+              "block"
+            ]
+          },
+          "enabled": {
+            "type": "boolean",
+            "default": true
+          }
+        },
+        "required": [
+          "interval",
+          "amount_usd",
+          "action"
+        ]
+      },
+      "exampleBody": {
+        "api_key_id": "",
+        "membership_id": 0,
+        "interval": "week",
+        "amount_usd": 0,
+        "action": "alert",
+        "enabled": true
+      }
+    },
+    {
+      "id": "delete_spend_limit_v2_limits__limit_id__delete",
+      "method": "DELETE",
+      "path": "/v2/limits/{limit_id}",
+      "summary": "Delete Spend Limit",
+      "description": "",
+      "tags": [
+        "limits"
+      ],
+      "params": [
+        {
+          "name": "limit_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "update_spend_limit_v2_limits__limit_id__patch",
+      "method": "PATCH",
+      "path": "/v2/limits/{limit_id}",
+      "summary": "Update Spend Limit",
+      "description": "",
+      "tags": [
+        "limits"
+      ],
+      "params": [
+        {
+          "name": "limit_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "hasBody": true,
+      "bodySchema": {
+        "type": "object",
+        "properties": {
+          "amount_usd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "enabled": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "exampleBody": {
+        "amount_usd": 0,
+        "enabled": false
+      }
+    },
+    {
+      "id": "list_member_secrets_v2_member_secrets_get",
+      "method": "GET",
+      "path": "/v2/member-secrets",
+      "summary": "List Member Secrets",
+      "description": "",
+      "tags": [
+        "member-secrets"
+      ],
+      "params": [],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "create_member_secret_v2_member_secrets_post",
+      "method": "POST",
+      "path": "/v2/member-secrets",
+      "summary": "Create Member Secret",
+      "description": "",
+      "tags": [
+        "member-secrets"
+      ],
+      "params": [],
+      "hasBody": true,
+      "bodySchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "byok_provider": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "value"
+        ]
+      },
+      "exampleBody": {
+        "name": "",
+        "value": "",
+        "byok_provider": ""
+      }
+    },
+    {
+      "id": "delete_member_secret_v2_member_secrets__secret_id__delete",
+      "method": "DELETE",
+      "path": "/v2/member-secrets/{secret_id}",
+      "summary": "Delete Member Secret",
+      "description": "",
+      "tags": [
+        "member-secrets"
+      ],
+      "params": [
+        {
+          "name": "secret_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "update_member_secret_v2_member_secrets__secret_id__patch",
+      "method": "PATCH",
+      "path": "/v2/member-secrets/{secret_id}",
+      "summary": "Update Member Secret",
+      "description": "",
+      "tags": [
+        "member-secrets"
+      ],
+      "params": [
+        {
+          "name": "secret_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "hasBody": true,
+      "bodySchema": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      },
+      "exampleBody": {
+        "value": ""
+      }
+    },
+    {
+      "id": "list_models_v2_models_get",
+      "method": "GET",
+      "path": "/v2/models",
+      "summary": "List Models",
+      "description": "",
+      "tags": [
+        "models"
+      ],
+      "params": [
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "description": "",
+          "schema": {
+            "type": "integer",
+            "default": 100
+          }
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "description": "",
+          "schema": {
+            "type": "integer",
+            "default": 0
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "get_model_v2_models__model_id__get",
+      "method": "GET",
+      "path": "/v2/models/{model_id}",
+      "summary": "Get Model",
+      "description": "",
+      "tags": [
+        "models"
+      ],
+      "params": [
+        {
+          "name": "model_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "update_model_v2_models__model_id__patch",
+      "method": "PATCH",
+      "path": "/v2/models/{model_id}",
+      "summary": "Update Model",
+      "description": "",
+      "tags": [
+        "models"
+      ],
+      "params": [
+        {
+          "name": "model_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "hasBody": true,
+      "bodySchema": {
+        "type": "object",
+        "description": "Editable catalog fields. Admin-only (see ModelService.update).",
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "hidden": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "request_defaults": {
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "exampleBody": {
+        "name": "",
+        "hidden": false,
+        "request_defaults": {}
+      }
+    },
+    {
+      "id": "list_model_checkpoints_v2_models__model_id__checkpoints_get",
+      "method": "GET",
+      "path": "/v2/models/{model_id}/checkpoints",
+      "summary": "List Model Checkpoints",
+      "description": "",
+      "tags": [
+        "models"
+      ],
+      "params": [
+        {
+          "name": "model_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "list_checkpoint_traces_v2_models__model_id__checkpoints__checkpoint_id__traces_get",
+      "method": "GET",
+      "path": "/v2/models/{model_id}/checkpoints/{checkpoint_id}/traces",
+      "summary": "List Checkpoint Traces",
+      "description": "",
+      "tags": [
+        "models"
+      ],
+      "params": [
+        {
+          "name": "model_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "checkpoint_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "description": "",
+          "schema": {
+            "type": "integer",
+            "default": 200
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "set_model_head_v2_models__model_id__head_put",
+      "method": "PUT",
+      "path": "/v2/models/{model_id}/head",
+      "summary": "Set Model Head",
+      "description": "Point the model's active checkpoint (head) at one of its checkpoint nodes.",
+      "tags": [
+        "models"
+      ],
+      "params": [
+        {
+          "name": "model_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "hasBody": true,
+      "bodySchema": {
+        "type": "object",
+        "description": "Point a trainable model's active checkpoint (head) at one of its nodes.",
+        "properties": {
+          "checkpoint_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "checkpoint_id"
+        ]
+      },
+      "exampleBody": {
+        "checkpoint_id": ""
+      }
+    },
+    {
+      "id": "list_model_inference_logs_v2_models__model_id__logs_get",
+      "method": "GET",
+      "path": "/v2/models/{model_id}/logs",
+      "summary": "List Model Inference Logs",
+      "description": "",
+      "tags": [
+        "models"
+      ],
+      "params": [
+        {
+          "name": "model_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "description": "",
+          "schema": {
+            "type": "integer",
+            "default": 50
+          }
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "description": "",
+          "schema": {
+            "type": "integer",
+            "default": 0
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "model_results_v2_models__model_id__results_get",
+      "method": "GET",
+      "path": "/v2/models/{model_id}/results",
+      "summary": "Model Results",
+      "description": "",
+      "tags": [
+        "models"
+      ],
+      "params": [
+        {
+          "name": "model_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "checkpoint_ids",
+          "in": "query",
+          "required": false,
+          "description": "",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "purpose",
+          "in": "query",
+          "required": false,
+          "description": "",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "EVAL",
+                  "TRAINING"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "model_suggested_tasksets_v2_models__model_id__suggested_tasksets_get",
+      "method": "GET",
+      "path": "/v2/models/{model_id}/suggested-tasksets",
+      "summary": "Model Suggested Tasksets",
+      "description": "",
+      "tags": [
+        "models"
+      ],
+      "params": [
+        {
+          "name": "model_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "exclude",
+          "in": "query",
+          "required": false,
+          "description": "",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "search",
+          "in": "query",
+          "required": false,
+          "description": "",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "description": "",
+          "schema": {
+            "type": "integer",
+            "default": 50
+          }
+        },
+        {
+          "name": "purpose",
+          "in": "query",
+          "required": false,
+          "description": "",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "EVAL",
+                  "TRAINING"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "fork_model_v2_models_fork_post",
+      "method": "POST",
+      "path": "/v2/models/fork",
+      "summary": "Fork Model",
+      "description": "Create an owned trainable model derived from a source trainable model.",
+      "tags": [
+        "models"
+      ],
+      "params": [],
+      "hasBody": true,
+      "bodySchema": {
+        "type": "object",
+        "description": "Create a new trainable model derived from an existing (trainable) one.",
+        "properties": {
+          "source_model_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "source_model_id",
+          "name"
+        ]
+      },
+      "exampleBody": {
+        "source_model_id": "",
+        "name": ""
+      }
+    },
+    {
+      "id": "resolve_model_v2_models_resolve_get",
+      "method": "GET",
+      "path": "/v2/models/resolve",
+      "summary": "Resolve Model",
+      "description": "Resolve a model string (slug or id) to its catalog record.\n\nGeneral slug→id lookup: any client holding a model string (e.g. a trainable\nmodel's gateway slug) can map it to the id and metadata. Declared before\n``/{model_id}`` so the literal ``resolve`` path is not parsed as an id; a\nquery param (not a path segment) so slugs with ``/`` or ``:`` need no\nencoding. Team-scoping still hides other teams' private fine-tunes.",
+      "tags": [
+        "models"
+      ],
+      "params": [
+        {
+          "name": "model",
+          "in": "query",
+          "required": true,
+          "description": "Model slug (or id) to resolve to its catalog record",
+          "schema": {
+            "type": "string",
+            "description": "Model slug (or id) to resolve to its catalog record"
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "list_registries_v2_registry_get",
+      "method": "GET",
+      "path": "/v2/registry",
+      "summary": "List Registries",
+      "description": "",
+      "tags": [
+        "registry"
+      ],
+      "params": [
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "description": "",
+          "schema": {
+            "type": "integer",
+            "default": 50
+          }
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "description": "",
+          "schema": {
+            "type": "integer",
+            "default": 0
+          }
+        },
+        {
+          "name": "search",
+          "in": "query",
+          "required": false,
+          "description": "ILIKE-match on name",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "public_only",
+          "in": "query",
+          "required": false,
+          "description": "Only public registries (Explore tab)",
+          "schema": {
+            "type": "boolean",
+            "default": false,
+            "description": "Only public registries (Explore tab)"
+          }
+        },
+        {
+          "name": "owner_only",
+          "in": "query",
+          "required": false,
+          "description": "Only registries owned by the caller's membership; ignored when public_only=True",
+          "schema": {
+            "type": "boolean",
+            "default": false,
+            "description": "Only registries owned by the caller's membership; ignored when public_only=True"
+          }
+        },
+        {
+          "name": "sort_by",
+          "in": "query",
+          "required": false,
+          "description": "Sort order: starred (caller's starred first), date (updated_at DESC), name (A-Z), stars (star_count DESC)",
+          "schema": {
+            "type": "string",
+            "enum": [
+              "starred",
+              "date",
+              "name",
+              "stars"
+            ],
+            "default": "starred",
+            "description": "Sort order: starred (caller's starred first), date (updated_at DESC), name (A-Z), stars (star_count DESC)"
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "get_registry_v2_registry__registry_id__get",
+      "method": "GET",
+      "path": "/v2/registry/{registry_id}",
+      "summary": "Get Registry",
+      "description": "",
+      "tags": [
+        "registry"
+      ],
+      "params": [
+        {
+          "name": "registry_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "list_registry_scenarios_v2_registry__registry_id__scenarios_get",
+      "method": "GET",
+      "path": "/v2/registry/{registry_id}/scenarios",
+      "summary": "List Registry Scenarios",
+      "description": "",
+      "tags": [
+        "registry"
+      ],
+      "params": [
+        {
+          "name": "registry_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "build_id",
+          "in": "query",
+          "required": false,
+          "description": "Filter scenarios to a specific build of this registry. Defaults to the registry's latest build when omitted.",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "get_registry_source_url_v2_registry__registry_id__source_url_get",
+      "method": "GET",
+      "path": "/v2/registry/{registry_id}/source-url",
+      "summary": "Get Registry Source Url",
+      "description": "",
+      "tags": [
+        "registry"
+      ],
+      "params": [
+        {
+          "name": "registry_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "build_id",
+          "in": "query",
+          "required": false,
+          "description": "Download a specific build's source archive. Defaults to the registry's latest build when omitted.",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "cancel_v2_rollouts_cancel_post",
+      "method": "POST",
+      "path": "/v2/rollouts/cancel",
+      "summary": "Cancel",
+      "description": "",
+      "tags": [
+        "rollouts"
+      ],
+      "params": [],
+      "hasBody": true,
+      "bodySchema": {
+        "type": "object",
+        "properties": {
+          "trace_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "trace_id"
+        ]
+      },
+      "exampleBody": {
+        "trace_id": ""
+      }
+    },
+    {
+      "id": "cancel_job_v2_rollouts_cancel_job_post",
+      "method": "POST",
+      "path": "/v2/rollouts/cancel_job",
+      "summary": "Cancel Job",
+      "description": "",
+      "tags": [
+        "rollouts"
+      ],
+      "params": [],
+      "hasBody": true,
+      "bodySchema": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "job_id"
+        ]
+      },
+      "exampleBody": {
+        "job_id": ""
+      }
+    },
+    {
+      "id": "cancel_user_jobs_v2_rollouts_cancel_user_jobs_post",
+      "method": "POST",
+      "path": "/v2/rollouts/cancel_user_jobs",
+      "summary": "Cancel User Jobs",
+      "description": "",
+      "tags": [
+        "rollouts"
+      ],
+      "params": [],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "run_v2_rollouts_run_post",
+      "method": "POST",
+      "path": "/v2/rollouts/run",
+      "summary": "Run",
+      "description": "",
+      "tags": [
+        "rollouts"
+      ],
+      "params": [],
+      "hasBody": true,
+      "bodySchema": {
+        "type": "object",
+        "description": "Single-trace launch.",
+        "properties": {
+          "task_version_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "model_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "trace_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "max_steps": {
+            "type": "integer",
+            "default": 100
+          },
+          "trace_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "runtime_config": {
+            "anyOf": [
+              {
+                "type": "object",
+                "description": "SDK ``RuntimeConfig`` accepted by hosted v6 submissions.\n\nProvider-specific support is validated by the SDK runtime implementation.",
+                "properties": {
+                  "image": {
+                    "anyOf": [
+                      null,
+                      null
+                    ]
+                  },
+                  "resources": {
+                    "anyOf": [
+                      null,
+                      null
+                    ]
+                  },
+                  "limits": {
+                    "anyOf": [
+                      null,
+                      null
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "task_version_id",
+          "model_id"
+        ]
+      },
+      "exampleBody": {
+        "task_version_id": "",
+        "model_id": "",
+        "trace_id": "",
+        "max_steps": 100,
+        "trace_name": "",
+        "runtime_config": {
+          "image": {},
+          "resources": {},
+          "limits": {}
+        }
+      }
+    },
+    {
+      "id": "run_list_v2_rollouts_run_list_post",
+      "method": "POST",
+      "path": "/v2/rollouts/run_list",
+      "summary": "Run List",
+      "description": "",
+      "tags": [
+        "rollouts"
+      ],
+      "params": [],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "submit_v2_rollouts_submit_post",
+      "method": "POST",
+      "path": "/v2/rollouts/submit",
+      "summary": "Submit",
+      "description": "v6 SDK hosted rollout: env/task reference + agent spec under the SDK's\njob/trace identity. The SDK polls GET /v2/trace/{trace_id} to completion.",
+      "tags": [
+        "rollouts"
+      ],
+      "params": [],
+      "hasBody": true,
+      "bodySchema": {
+        "type": "object",
+        "description": "One v6 rollout under the SDK's job/trace identity.\n\nThe SDK's rollout atom mints ``trace_id``/``job_id`` and submits the task\nby reference — env name, task id (the ``@env.task`` name), bound args —\nplus the serialized agent spec. The platform materializes the\ntask_version chain, schedules an instance, and runs the rollout co-located\nwith the env; the SDK polls the trace to completion.",
+        "properties": {
+          "trace_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "job_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "group_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "env": {
+            "type": "string"
+          },
+          "task": {
+            "type": "string"
+          },
+          "args": {
+            "type": "object",
+            "default": {}
+          },
+          "runtime_config": {
+            "anyOf": [
+              {
+                "type": "object",
+                "description": "SDK ``RuntimeConfig`` accepted by hosted v6 submissions.\n\nProvider-specific support is validated by the SDK runtime implementation.",
+                "properties": {
+                  "image": {
+                    "anyOf": [
+                      null,
+                      null
+                    ]
+                  },
+                  "resources": {
+                    "anyOf": [
+                      null,
+                      null
+                    ]
+                  },
+                  "limits": {
+                    "anyOf": [
+                      null,
+                      null
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "agent": {
+            "type": "object",
+            "description": "Gateway identity a hosted runner rebuilds the agent from.\n\nMirrors ``hud.agents.tool_agent.ToolAgent.hosted_spec`` on the v6 SDK: the\nagent ``type`` plus the full serialized ``AgentConfig`` (the live\n``model_client``, gateway-owned credentials, and hosted tools stripped). The\ncontrol plane treats ``config`` as an opaque blob — only ``model`` (for\ninference routing and billing), ``max_steps``, and ``system_prompt`` are\nread — and the instance rebuilds the agent via\n``config_cls.model_validate(config)``.",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "claude",
+                  "openai",
+                  "gemini",
+                  "openai_compatible"
+                ]
+              },
+              "config": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "type",
+              "config"
+            ]
+          }
+        },
+        "required": [
+          "trace_id",
+          "job_id",
+          "env",
+          "task",
+          "agent"
+        ]
+      },
+      "exampleBody": {
+        "trace_id": "",
+        "job_id": "",
+        "group_id": "",
+        "env": "",
+        "task": "",
+        "args": {},
+        "runtime_config": {
+          "image": {},
+          "resources": {},
+          "limits": {}
+        },
+        "agent": {
+          "type": "claude",
+          "config": {}
+        }
+      }
+    },
+    {
+      "id": "get_task_activity_v2_tasks__task_id__activity_get",
+      "method": "GET",
+      "path": "/v2/tasks/{task_id}/activity",
+      "summary": "Get Task Activity",
+      "description": "",
+      "tags": [
+        "tasks"
+      ],
+      "params": [
+        {
+          "name": "task_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "description": "",
+          "schema": {
+            "type": "integer",
+            "default": 50
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "get_task_brief_v2_tasks__task_id__brief_get",
+      "method": "GET",
+      "path": "/v2/tasks/{task_id}/brief",
+      "summary": "Get Task Brief",
+      "description": "A draft task's brief, with presigned attachment download URLs.",
+      "tags": [
+        "tasks"
+      ],
+      "params": [
+        {
+          "name": "task_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "patch_task_brief_v2_tasks__task_id__brief_patch",
+      "method": "PATCH",
+      "path": "/v2/tasks/{task_id}/brief",
+      "summary": "Patch Task Brief",
+      "description": "Full-replace edit of a draft task's brief (drafts do not version).",
+      "tags": [
+        "tasks"
+      ],
+      "params": [
+        {
+          "name": "task_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "hasBody": true,
+      "bodySchema": {
+        "type": "object",
+        "description": "Client-supplied brief: on draft creation and on full-replace edits.",
+        "properties": {
+          "prompt": {
+            "type": "string"
+          },
+          "attachments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "description": "A staged upload attached by the client. ``url`` is the ``storage://``\nlocator returned by the upload endpoint.",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                },
+                "size": {
+                  "anyOf": [
+                    null,
+                    null
+                  ]
+                },
+                "content_type": {
+                  "anyOf": [
+                    null,
+                    null
+                  ]
+                }
+              },
+              "required": [
+                "name",
+                "url"
+              ]
+            }
+          }
+        },
+        "required": [
+          "prompt"
+        ]
+      },
+      "exampleBody": {
+        "prompt": "",
+        "attachments": [
+          {
+            "name": "",
+            "url": "",
+            "size": {},
+            "content_type": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "download_task_brief_v2_tasks__task_id__brief_download_get",
+      "method": "GET",
+      "path": "/v2/tasks/{task_id}/brief/download",
+      "summary": "Download Task Brief",
+      "description": "A draft task's brief as a zip download (prompt + attachments).",
+      "tags": [
+        "tasks"
+      ],
+      "params": [
+        {
+          "name": "task_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "get_task_comments_v2_tasks__task_id__comments_get",
+      "method": "GET",
+      "path": "/v2/tasks/{task_id}/comments",
+      "summary": "Get Task Comments",
+      "description": "",
+      "tags": [
+        "tasks"
+      ],
+      "params": [
+        {
+          "name": "task_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "create_task_comment_v2_tasks__task_id__comments_post",
+      "method": "POST",
+      "path": "/v2/tasks/{task_id}/comments",
+      "summary": "Create Task Comment",
+      "description": "",
+      "tags": [
+        "tasks"
+      ],
+      "params": [
+        {
+          "name": "task_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "hasBody": true,
+      "bodySchema": {
+        "type": "object",
+        "properties": {
+          "body": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "body"
+        ]
+      },
+      "exampleBody": {
+        "body": ""
+      }
+    },
+    {
+      "id": "delete_task_comment_v2_tasks__task_id__comments__comment_id__delete",
+      "method": "DELETE",
+      "path": "/v2/tasks/{task_id}/comments/{comment_id}",
+      "summary": "Delete Task Comment",
+      "description": "",
+      "tags": [
+        "tasks"
+      ],
+      "params": [
+        {
+          "name": "task_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "comment_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "update_task_comment_v2_tasks__task_id__comments__comment_id__patch",
+      "method": "PATCH",
+      "path": "/v2/tasks/{task_id}/comments/{comment_id}",
+      "summary": "Update Task Comment",
+      "description": "",
+      "tags": [
+        "tasks"
+      ],
+      "params": [
+        {
+          "name": "task_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "comment_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "hasBody": true,
+      "bodySchema": {
+        "type": "object",
+        "properties": {
+          "body": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "body"
+        ]
+      },
+      "exampleBody": {
+        "body": ""
+      }
+    },
+    {
+      "id": "get_task_ready_check_v2_tasks__task_id__ready_check_get",
+      "method": "GET",
+      "path": "/v2/tasks/{task_id}/ready-check",
+      "summary": "Get Task Ready Check",
+      "description": "Evaluate the taskset's ready requirements against the task's latest\nversion. Informational: the Ready click is not blocked server-side.",
+      "tags": [
+        "tasks"
+      ],
+      "params": [
+        {
+          "name": "task_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "bulk_update_task_stage_v2_tasks_stage_patch",
+      "method": "PATCH",
+      "path": "/v2/tasks/stage",
+      "summary": "Bulk Update Task Stage",
+      "description": "Bulk lifecycle-stage move (advance one stage / send back); non-atomic.",
+      "tags": [
+        "tasks"
+      ],
+      "params": [],
+      "hasBody": true,
+      "bodySchema": {
+        "type": "object",
+        "description": "Bulk lifecycle-stage move: advance tasks one stage forward or send\nthem back to an earlier stage of their taskset's pipeline.",
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "stage": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ids",
+          "stage"
+        ]
+      },
+      "exampleBody": {
+        "ids": [
+          ""
+        ],
+        "stage": ""
+      }
+    },
+    {
+      "id": "bulk_update_task_status_v2_tasks_status_patch",
+      "method": "PATCH",
+      "path": "/v2/tasks/status",
+      "summary": "Bulk Update Task Status",
+      "description": "Bulk semantic status mutation (ready / verified / revision / rejected,\nor clear); non-atomic.",
+      "tags": [
+        "tasks"
+      ],
+      "params": [],
+      "hasBody": true,
+      "bodySchema": {
+        "type": "object",
+        "description": "Bulk semantic status mutation. Provide exactly one of ``ids`` or\n``slugs`` (slugs are task external_ids, resolved within ``taskset_id``),\nand exactly one of ``status``, ``clear=true``, or ``reviewed``.",
+        "properties": {
+          "ids": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "slugs": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "taskset_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "pending",
+                  "ready",
+                  "verified",
+                  "revision",
+                  "rejected"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "clear": {
+            "type": "boolean",
+            "default": false
+          },
+          "reviewed": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "exampleBody": {
+        "ids": [
+          ""
+        ],
+        "slugs": [
+          ""
+        ],
+        "taskset_id": "",
+        "status": "pending",
+        "clear": false,
+        "reviewed": false
+      }
+    },
+    {
+      "id": "upload_tasks_v2_tasks_upload_post",
+      "method": "POST",
+      "path": "/v2/tasks/upload",
+      "summary": "Upload Tasks",
+      "description": "",
+      "tags": [
+        "tasks"
+      ],
+      "params": [],
+      "hasBody": true,
+      "bodySchema": {
+        "type": "object",
+        "properties": {
+          "taskset_name": {
+            "type": "string"
+          },
+          "taskset_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "registry_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "tasks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "description": "Single item in a /tasks/upload payload.\n\nThree shapes coexist:\n - v6 shape: `env={\"name\": ...}` + `task_id` (the bare task id from the\n env's manifest) + `args`/`validation`/`agent_config`. Resolved with\n an exact lookup against the env's latest build; `args` are validated\n against the task's manifest args schema.\n - Legacy v5 shape: `env={\"name\": ...}` + `scenario`, resolved with the\n v5 prefix/suffix strategies. Live v5 SDK uploads arrive translated\n by the unprefixed `/tasks/upload` alias route (`sdk_v5.api`).\n - Pre-resolved shape: caller supplies `scenario_id` explicitly (tests\n and direct API consumers).\n\nName-resolved shapes win over `scenario_id` (the resolver re-derives the\nscenario from the env name + latest build). A scenario must resolve one\nway or another — there is no prompt-only fallback in rewrite.",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "description": {
+                  "anyOf": [
+                    null,
+                    null
+                  ]
+                },
+                "external_id": {
+                  "anyOf": [
+                    null,
+                    null
+                  ]
+                },
+                "env": {
+                  "anyOf": [
+                    null,
+                    null
+                  ]
+                },
+                "task_id": {
+                  "anyOf": [
+                    null,
+                    null
+                  ]
+                },
+                "scenario": {
+                  "anyOf": [
+                    null,
+                    null
+                  ]
+                },
+                "args": {
+                  "anyOf": [
+                    null,
+                    null
+                  ]
+                },
+                "validation": {
+                  "anyOf": [
+                    null,
+                    null
+                  ]
+                },
+                "system_prompt": {
+                  "anyOf": [
+                    null,
+                    null
+                  ]
+                },
+                "agent_config": {
+                  "anyOf": [
+                    null,
+                    null
+                  ]
+                },
+                "runtime_config": {
+                  "anyOf": [
+                    null,
+                    null
+                  ]
+                },
+                "scenario_id": {
+                  "anyOf": [
+                    null,
+                    null
+                  ]
+                }
+              },
+              "required": [
+                "name"
+              ]
+            }
+          }
+        },
+        "required": [
+          "taskset_name",
+          "tasks"
+        ]
+      },
+      "exampleBody": {
+        "taskset_name": "",
+        "taskset_id": "",
+        "description": "",
+        "registry_id": "",
+        "tasks": [
+          {
+            "name": "",
+            "description": {},
+            "external_id": {},
+            "env": {},
+            "task_id": {},
+            "scenario": {},
+            "args": {},
+            "validation": {},
+            "system_prompt": {},
+            "agent_config": {},
+            "runtime_config": {},
+            "scenario_id": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "get_taskset_v2_tasksets__taskset_id__get",
+      "method": "GET",
+      "path": "/v2/tasksets/{taskset_id}",
+      "summary": "Get Taskset",
+      "description": "",
+      "tags": [
+        "tasksets"
+      ],
+      "params": [
+        {
+          "name": "taskset_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "export_taskset_v2_tasksets__taskset_id__export_get",
+      "method": "GET",
+      "path": "/v2/tasksets/{taskset_id}/export",
+      "summary": "Export Taskset",
+      "description": "Fetch a taskset by UUID in the task wire format — same shape as the\nby-name lookup, and the only fetch path for cross-team public tasksets.",
+      "tags": [
+        "tasksets"
+      ],
+      "params": [
+        {
+          "name": "taskset_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "get_taskset_by_name_v2_tasksets_by_name__name__get",
+      "method": "GET",
+      "path": "/v2/tasksets/by-name/{name}",
+      "summary": "Get Taskset By Name",
+      "description": "Resolve a taskset by name and return its tasks in the task wire\nformat (latest version per task) — the read-side counterpart of\n`POST /tasks/upload`.\n\nScoped to the caller's team. Cross-team public tasksets are accessible\nby UUID (`GET /tasksets/{id}/export`) only — name uniqueness is per team,\nso resolving by name across teams would be ambiguous.",
+      "tags": [
+        "tasksets"
+      ],
+      "params": [
+        {
+          "name": "name",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "get_trace_v2_trace__trace_id__get",
+      "method": "GET",
+      "path": "/v2/trace/{trace_id}",
+      "summary": "Get Trace",
+      "description": "",
+      "tags": [
+        "traces"
+      ],
+      "params": [
+        {
+          "name": "trace_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "update_trace_v2_trace__trace_id__patch",
+      "method": "PATCH",
+      "path": "/v2/trace/{trace_id}",
+      "summary": "Update Trace",
+      "description": "",
+      "tags": [
+        "traces"
+      ],
+      "params": [
+        {
+          "name": "trace_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "hasBody": true,
+      "bodySchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "exampleBody": {
+        "name": "",
+        "description": ""
+      }
+    },
+    {
+      "id": "get_trace_analysis_context_v2_trace__trace_id__analysis_context_get",
+      "method": "GET",
+      "path": "/v2/trace/{trace_id}/analysis-context",
+      "summary": "Get Trace Analysis Context",
+      "description": "Aggregate context for analysis environments (QA agents).",
+      "tags": [
+        "traces"
+      ],
+      "params": [
+        {
+          "name": "trace_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "include_spans",
+          "in": "query",
+          "required": false,
+          "description": "",
+          "schema": {
+            "type": "boolean",
+            "default": true
+          }
+        },
+        {
+          "name": "include_env_logs",
+          "in": "query",
+          "required": false,
+          "description": "",
+          "schema": {
+            "type": "boolean",
+            "default": true
+          }
+        },
+        {
+          "name": "include_worker_logs",
+          "in": "query",
+          "required": false,
+          "description": "",
+          "schema": {
+            "type": "boolean",
+            "default": true
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "get_trace_env_logs_v2_trace__trace_id__env_logs_get",
+      "method": "GET",
+      "path": "/v2/trace/{trace_id}/env-logs",
+      "summary": "Get Trace Env Logs",
+      "description": "Environment logs — the customer container's stdout/stderr, fetched\nfrom the daemon's S3 debug bundle.",
+      "tags": [
+        "traces"
+      ],
+      "params": [
+        {
+          "name": "trace_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "get_trace_events_v2_trace__trace_id__events_get",
+      "method": "GET",
+      "path": "/v2/trace/{trace_id}/events",
+      "summary": "Get Trace Events",
+      "description": "Projected, typed view of a trace's telemetry — drives the trace viewer.",
+      "tags": [
+        "traces"
+      ],
+      "params": [
+        {
+          "name": "trace_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "since_seq",
+          "in": "query",
+          "required": false,
+          "description": "Return only events derived from spans with sequence > since_seq. Use -1 (default) for the full trajectory; set to the previously received `latest_seq` for incremental polling.",
+          "schema": {
+            "type": "integer",
+            "default": -1,
+            "description": "Return only events derived from spans with sequence > since_seq. Use -1 (default) for the full trajectory; set to the previously received `latest_seq` for incremental polling."
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "get_trace_info_v2_trace__trace_id__info_get",
+      "method": "GET",
+      "path": "/v2/trace/{trace_id}/info",
+      "summary": "Get Trace Info",
+      "description": "",
+      "tags": [
+        "traces"
+      ],
+      "params": [
+        {
+          "name": "trace_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "get_trace_logs_v2_trace__trace_id__logs_get",
+      "method": "GET",
+      "path": "/v2/trace/{trace_id}/logs",
+      "summary": "Get Trace Logs",
+      "description": "",
+      "tags": [
+        "traces"
+      ],
+      "params": [
+        {
+          "name": "trace_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "list_related_traces_v2_trace__trace_id__related_get",
+      "method": "GET",
+      "path": "/v2/trace/{trace_id}/related",
+      "summary": "List Related Traces",
+      "description": "Trace thumbnails related to ``trace_id``.",
+      "tags": [
+        "traces"
+      ],
+      "params": [
+        {
+          "name": "trace_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "kind",
+          "in": "query",
+          "required": true,
+          "description": "`job` (same job_id), `task` (every version of the same task), `recent` (caller's own traces, requires auth), or `discover` (most-recent visible traces overall).",
+          "schema": {
+            "type": "string",
+            "enum": [
+              "job",
+              "task",
+              "recent",
+              "discover"
+            ]
+          }
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "description": "",
+          "schema": {
+            "type": "integer",
+            "default": 50
+          }
+        },
+        {
+          "name": "scope_to_job",
+          "in": "query",
+          "required": false,
+          "description": "Only meaningful with `kind=task`: further restrict to the source trace's job. Used by the info-card sibling-run squares.",
+          "schema": {
+            "type": "boolean",
+            "default": false,
+            "description": "Only meaningful with `kind=task`: further restrict to the source trace's job. Used by the info-card sibling-run squares."
+          }
+        },
+        {
+          "name": "status",
+          "in": "query",
+          "required": false,
+          "description": "Comma-separated status whitelist applied to ``Trace.status`` — e.g. `completed` to exclude live/cancelled rows.",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "order",
+          "in": "query",
+          "required": false,
+          "description": "Sort by created_at.",
+          "schema": {
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ]
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "get_trace_usage_v2_trace__trace_id__usage_get",
+      "method": "GET",
+      "path": "/v2/trace/{trace_id}/usage",
+      "summary": "Get Trace Usage",
+      "description": "",
+      "tags": [
+        "traces"
+      ],
+      "params": [
+        {
+          "name": "trace_id",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "batch_validate_traces_v2_trace_batch_validate_post",
+      "method": "POST",
+      "path": "/v2/trace/batch-validate",
+      "summary": "Batch Validate Traces",
+      "description": "",
+      "tags": [
+        "traces"
+      ],
+      "params": [],
+      "hasBody": true,
+      "bodySchema": {
+        "type": "object",
+        "properties": {
+          "trace_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "is_valid": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "trace_ids",
+          "is_valid"
+        ]
+      },
+      "exampleBody": {
+        "trace_ids": [
+          ""
+        ],
+        "is_valid": false
+      }
+    },
+    {
+      "id": "delete_upload_v2_uploads_delete",
+      "method": "DELETE",
+      "path": "/v2/uploads",
+      "summary": "Delete Upload",
+      "description": "Best-effort deletion of a staged upload.",
+      "tags": [
+        "uploads"
+      ],
+      "params": [
+        {
+          "name": "taskset_id",
+          "in": "query",
+          "required": true,
+          "description": "Taskset the upload was staged for",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Taskset the upload was staged for"
+          }
+        },
+        {
+          "name": "url",
+          "in": "query",
+          "required": true,
+          "description": "storage:// locator returned by POST /uploads",
+          "schema": {
+            "type": "string",
+            "description": "storage:// locator returned by POST /uploads"
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "upload_file_v2_uploads_post",
+      "method": "POST",
+      "path": "/v2/uploads",
+      "summary": "Upload File",
+      "description": "Stage a file for a taskset and return its storage locator.",
+      "tags": [
+        "uploads"
+      ],
+      "params": [
+        {
+          "name": "taskset_id",
+          "in": "query",
+          "required": true,
+          "description": "Taskset the upload is attached to",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Taskset the upload is attached to"
+          }
+        }
+      ],
+      "hasBody": true,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "get_environment_usage_v2_environments_usage_get",
+      "method": "GET",
+      "path": "/v2/environments/usage",
+      "summary": "Get Environment Usage",
+      "description": "",
+      "tags": [
+        "usage"
+      ],
+      "params": [
+        {
+          "name": "days",
+          "in": "query",
+          "required": false,
+          "description": "",
+          "schema": {
+            "type": "integer",
+            "default": 7
+          }
+        },
+        {
+          "name": "user_id",
+          "in": "query",
+          "required": false,
+          "description": "",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "api_key_id",
+          "in": "query",
+          "required": false,
+          "description": "",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "status",
+          "in": "query",
+          "required": false,
+          "description": "",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "description": "",
+          "schema": {
+            "type": "integer",
+            "default": 50
+          }
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "description": "",
+          "schema": {
+            "type": "integer",
+            "default": 0
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    },
+    {
+      "id": "get_inference_usage_aggregate_v2_usage_inference_get",
+      "method": "GET",
+      "path": "/v2/usage/inference",
+      "summary": "Get Inference Usage Aggregate",
+      "description": "",
+      "tags": [
+        "usage"
+      ],
+      "params": [
+        {
+          "name": "start",
+          "in": "query",
+          "required": false,
+          "description": "Window start; defaults to end-7d",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "end",
+          "in": "query",
+          "required": false,
+          "description": "Window end; defaults to now",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "bucket_width",
+          "in": "query",
+          "required": false,
+          "description": "",
+          "schema": {
+            "type": "string",
+            "enum": [
+              "1h",
+              "1d"
+            ],
+            "default": "1d"
+          }
+        },
+        {
+          "name": "group_by",
+          "in": "query",
+          "required": false,
+          "description": "",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "api_key",
+                  "model",
+                  "user",
+                  "route"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "user_id",
+          "in": "query",
+          "required": false,
+          "description": "",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "api_key_id",
+          "in": "query",
+          "required": false,
+          "description": "",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      ],
+      "hasBody": false,
+      "bodySchema": null,
+      "exampleBody": null
+    }
+  ]
+}
